@@ -1,0 +1,11 @@
+{
+  "convention": "Conventional Commits",
+  "format": "<type>(<optional-scope>): <description>",
+  "types": ["chore", "feat", "fix", "docs", "test", "refactor", "ci", "perf"],
+  "guidelines": [
+    "Use lowercase types",
+    "Use imperative language",
+    "Keep descriptions concise",
+    "Keep commits focused on one logical change"
+  ]
+}

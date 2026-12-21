@@ -1,0 +1,38 @@
+{
+  "name": "matthew-skea-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "postinstall": "nuxt prepare",
+    "predev": "npm run format",
+    "dev": "nuxt dev",
+    "prebuild": "npm run format",
+    "build": "nuxt generate",
+    "preview": "nuxt preview",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "nuxt typecheck",
+    "check": "npm run format:check && npm run lint && npm run typecheck"
+  },
+  "dependencies": {
+    "@mss-dk/nordic-ui": "0.1.0-alpha.0",
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.0",
+    "vue-router": "^5.5.3"
+  },
+  "devDependencies": {
+    "@nuxt/eslint": "^1.9.0",
+    "eslint": "^10.4.0",
+    "eslint-config-prettier": "^10.1.0",
+    "prettier": "^3.6.0",
+    "sass": "^1.89.0",
+    "typescript": "~5.9.3",
+    "vue-tsc": "^3.1.0"
+  }
+}
