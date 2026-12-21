@@ -6,15 +6,23 @@ const isDark = ref(true)
 const storageKey = 'matthew-portfolio-theme'
 
 onMounted(() => {
-  const savedTheme = window.localStorage.getItem(storageKey)
-  if (savedTheme === 'light' || savedTheme === 'dark') isDark.value = savedTheme === 'dark'
+  try {
+    const savedTheme = window.localStorage.getItem(storageKey)
+    if (savedTheme === 'light' || savedTheme === 'dark') isDark.value = savedTheme === 'dark'
+  } catch {
+    // Keep the default theme when browser storage is unavailable.
+  }
 })
 
 watch(isDark, (dark) => {
   const theme = dark ? 'dark' : 'light'
   root.value?.closest<HTMLElement>('.ds-root')?.setAttribute('data-theme', theme)
   document.documentElement.dataset.portfolioTheme = theme
-  if (import.meta.client) window.localStorage.setItem(storageKey, theme)
+  try {
+    window.localStorage.setItem(storageKey, theme)
+  } catch {
+    // Theme changes still work for this visit without persistence.
+  }
 })
 </script>
 
@@ -32,7 +40,13 @@ watch(isDark, (dark) => {
           <NuxtLink to="/contact">Contact</NuxtLink>
         </nav>
         <label class="ds-switch site-header__theme">
-          <input v-model="isDark" class="ds-switch__input" type="checkbox" role="switch" />
+          <input
+            v-model="isDark"
+            class="ds-switch__input"
+            type="checkbox"
+            role="switch"
+            aria-label="Dark theme"
+          />
           <span>{{ isDark ? 'Midnight' : 'Nordic' }}</span>
           <span class="visually-hidden"> theme</span>
         </label>

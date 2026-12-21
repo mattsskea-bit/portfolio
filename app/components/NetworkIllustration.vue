@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onUnmounted, reactive, ref } from 'vue'
+import { computed, onMounted, onUnmounted, reactive, ref } from 'vue'
 
 interface NetworkNode {
   id: string
@@ -139,7 +139,26 @@ const clearPointer = () => {
   pointer.value = null
   settle()
 }
+let reducedMotion: MediaQueryList | undefined
+const resetForReducedMotion = () => {
+  if (!reducedMotion?.matches) return
+  if (animationFrame !== undefined) window.cancelAnimationFrame(animationFrame)
+  animationFrame = undefined
+  pointer.value = null
+  nodes.forEach((node) => {
+    const current = positions[node.id]
+    if (current) {
+      current.x = node.x
+      current.y = node.y
+    }
+  })
+}
+onMounted(() => {
+  reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  reducedMotion.addEventListener('change', resetForReducedMotion)
+})
 onUnmounted(() => {
+  reducedMotion?.removeEventListener('change', resetForReducedMotion)
   if (animationFrame !== undefined) window.cancelAnimationFrame(animationFrame)
 })
 </script>

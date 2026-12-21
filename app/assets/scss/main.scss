@@ -423,15 +423,20 @@ p {
   font-size: clamp(1.6rem, 4vw, 3rem);
 }
 [data-reveal] {
-  opacity: 0;
-  transform: translateY(1.25rem);
-  transition:
-    opacity var(--ds-motion-enter) var(--ds-ease),
-    transform var(--ds-motion-enter) var(--ds-ease);
+  opacity: 1;
 }
 [data-reveal][data-revealed] {
-  opacity: 1;
-  transform: none;
+  animation: portfolio-reveal var(--ds-motion-enter) var(--ds-ease);
+}
+@keyframes portfolio-reveal {
+  from {
+    opacity: 0.65;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @media (max-width: 47.99rem) {
   .site-header__inner {
@@ -486,6 +491,9 @@ p {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+  [data-reveal][data-revealed] {
+    animation: none;
   }
   .contact-link {
     transition: none;
